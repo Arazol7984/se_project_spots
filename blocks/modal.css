@@ -1,5 +1,3 @@
-/* ADD FONT STYLES */
-
 .modal {
   visibility: hidden;
   background-color: #00000080;
@@ -11,7 +9,9 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: visibility 0.3s, opacity 0.3s ease-in;
+  transition:
+    visibility 0.3s,
+    opacity 0.3s ease-in;
   opacity: 0;
   padding: 0 10px;
 }
@@ -148,7 +148,9 @@
 .modal__submit-btn:hover {
   opacity: 1;
   cursor: pointer;
-  transition: visibility 0.3s, opacity 0.3s ease-in;
+  transition:
+    visibility 0.3s,
+    opacity 0.3s ease-in;
 }
 
 .modal__image-container {
@@ -242,6 +244,67 @@
     font-size: 16px;
     line-height: 1;
     padding: 0;
+  }
+}
+
+.modal__delete-text {
+  margin: 0 0 32px;
+  font-size: 16px;
+  line-height: 1.1;
+  color: #212121;
+  opacity: 0.7;
+}
+
+.modal__button-group {
+  display: flex;
+  gap: 16px;
+}
+
+.modal__delete-btn {
+  width: 156px;
+  height: 52px;
+  border-radius: 8px;
+  background-color: #ff0000;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.modal__delete-btn:hover {
+  opacity: 0.8;
+}
+
+.modal__cancel-btn {
+  width: 156px;
+  height: 52px;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #212121;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  border: 1px solid rgba(33, 33, 33, 0.4);
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.modal__cancel-btn:hover {
+  opacity: 0.7;
+}
+
+@media screen and (max-width: 480px) {
+  .modal__button-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .modal__delete-btn,
+  .modal__cancel-btn {
+    width: 100%;
   }
 }
 
