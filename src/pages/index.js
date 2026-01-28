@@ -1,11 +1,13 @@
+import "./index.css";
 import {
   config,
   resetValidation,
   toggleButtonState,
   hideInputError,
-} from "./validation.js";
-import Api from "../utils/Api.js";
-import { apiConfig } from "../utils/constants.js";
+  enableValidation,
+} from "../scripts/validation.js";
+import Api from "../../utils/Api.js";
+import { apiConfig } from "../../utils/constants.js";
 
 // Create API instance
 const api = new Api(apiConfig);
@@ -318,6 +320,9 @@ editProfileForm.addEventListener("submit", handleEditProfileSubmit);
 addCardFormElement.addEventListener("submit", handleAddCardSubmit);
 deleteCardForm.addEventListener("submit", handleDeleteCardSubmit);
 editAvatarForm.addEventListener("submit", handleEditAvatarSubmit);
+
+// Enable form validation
+enableValidation(config);
 
 // Load initial data
 api

@@ -88,8 +88,6 @@ const enableValidation = (config) => {
   });
 };
 
-enableValidation(config);
-
 export {
   config,
   showInputError,
