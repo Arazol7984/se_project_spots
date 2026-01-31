@@ -1,5 +1,3 @@
-/* ADD FONT STYLES */
-
 .modal {
   visibility: hidden;
   background-color: #00000080;
@@ -11,7 +9,9 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: visibility 0.3s, opacity 0.3s ease-in;
+  transition:
+    visibility 0.3s,
+    opacity 0.3s ease-in;
   opacity: 0;
   padding: 0 10px;
 }
@@ -95,6 +95,8 @@
   display: block;
   margin: 8px 0 0;
   border-radius: 8px;
+  border-width: 1px;
+  border-style: solid;
   border-color: rgba(33, 33, 33, 0.4);
   width: 100%;
   height: 52px;
@@ -137,7 +139,8 @@
   font-size: 16px;
   font-weight: 500;
   line-height: 1;
-  opacity: 0.5;
+  border: none;
+  opacity: 1;
 }
 
 .modal__submit-btn_disabled {
@@ -146,9 +149,11 @@
 }
 
 .modal__submit-btn:hover {
-  opacity: 1;
+  opacity: 0.8;
   cursor: pointer;
-  transition: visibility 0.3s, opacity 0.3s ease-in;
+  transition:
+    visibility 0.3s,
+    opacity 0.3s ease-in;
 }
 
 .modal__image-container {
@@ -178,6 +183,12 @@
   justify-content: center;
   align-items: center;
   margin: 0;
+}
+
+@media screen and (max-width: 627px) {
+  .modal__image {
+    max-width: unset;
+  }
 }
 
 @media screen and (max-width: 480px) {
@@ -243,10 +254,63 @@
     line-height: 1;
     padding: 0;
   }
+
+  .modal__button-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .modal__delete-btn,
+  .modal__cancel-btn {
+    width: 100%;
+  }
 }
 
-@media screen and (max-width: 627px) {
-  .modal__image {
-    max-width: unset;
-  }
+.modal__delete-text {
+  margin: 0 0 32px;
+  font-size: 16px;
+  line-height: 1.1;
+  color: #212121;
+  opacity: 0.7;
+}
+
+.modal__button-group {
+  display: flex;
+  gap: 16px;
+}
+
+.modal__delete-btn {
+  width: 156px;
+  height: 52px;
+  border-radius: 8px;
+  background-color: #ff0000;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.modal__delete-btn:hover {
+  opacity: 0.8;
+}
+
+.modal__cancel-btn {
+  width: 156px;
+  height: 52px;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #212121;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  border: 1px solid rgba(33, 33, 33, 0.4);
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.modal__cancel-btn:hover {
+  opacity: 0.7;
 }

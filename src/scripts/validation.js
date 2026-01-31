@@ -25,7 +25,9 @@ const resetValidation = (formEl, config) => {
   const inputList = [...formEl.querySelectorAll(config.inputSelector)];
   const submitButton = formEl.querySelector(config.submitButtonSelector);
 
-  toggleButtonState(inputList, submitButton, config);
+  if (submitButton) {
+    toggleButtonState(inputList, submitButton, config);
+  }
 
   inputList.forEach((inputEl) => {
     hideInputError(formEl, inputEl, config);
@@ -44,6 +46,9 @@ const hasInvalidInput = (inputList) => {
 };
 
 const toggleButtonState = (inputList, buttonEl, { inactiveButtonClass }) => {
+  if (!buttonEl) {
+    return;
+  }
   if (hasInvalidInput(inputList)) {
     buttonEl.classList.add(inactiveButtonClass);
     buttonEl.disabled = true;
@@ -58,12 +63,16 @@ const setEventListeners = (formEl, config) => {
   const inputList = [...formEl.querySelectorAll(inputSelector)];
   const submitButton = formEl.querySelector(submitButtonSelector);
 
-  toggleButtonState(inputList, submitButton, config);
+  if (submitButton) {
+    toggleButtonState(inputList, submitButton, config);
+  }
 
   inputList.forEach((inputEl) => {
     inputEl.addEventListener("input", () => {
       checkInputValidity(formEl, inputEl, config);
-      toggleButtonState(inputList, submitButton, config);
+      if (submitButton) {
+        toggleButtonState(inputList, submitButton, config);
+      }
     });
   });
 };
@@ -78,8 +87,6 @@ const enableValidation = (config) => {
     setEventListeners(formEl, config);
   });
 };
-
-enableValidation(config);
 
 export {
   config,
